@@ -1,0 +1,6 @@
+<script>
+document.addEventListener('wpcf7mailsent', (event) => {
+  if (String(event.detail?.contactFormId) !== 'YOUR_CF7_FORM_ID') return;
+  if (window.tiktokB2BCanTrack?.()) ttq.track('Lead');
+});
+</script>

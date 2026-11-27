@@ -1,0 +1,9 @@
+<script>
+(() => {
+  // The server renders this marker only for a fresh, confirmed submission.
+  const receipt = document.querySelector('meta[name="tiktok-b2b-form-success"]');
+  if (receipt?.content !== 'confirmed') return;
+  receipt.remove();
+  if (window.tiktokB2BCanTrack?.()) ttq.track('Lead');
+})();
+</script>

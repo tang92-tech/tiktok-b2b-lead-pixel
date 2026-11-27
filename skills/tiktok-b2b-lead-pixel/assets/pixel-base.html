@@ -1,0 +1,38 @@
+<script>
+(function (w, d, name) {
+  w.TiktokAnalyticsObject = name;
+  const ttq = w[name] = w[name] || [];
+  ttq.methods = ["page", "track", "identify", "instances", "debug", "on", "off",
+    "once", "ready", "alias", "group", "enableCookie", "disableCookie",
+    "holdConsent", "revokeConsent", "grantConsent"];
+  ttq.setAndDefer = function (queue, method) {
+    queue[method] = function (...args) {
+      queue.push([method, ...args]);
+    };
+  };
+  for (const method of ttq.methods) ttq.setAndDefer(ttq, method);
+  ttq.instance = function (id) {
+    const queue = ttq._i[id] || [];
+    for (const method of ttq.methods) ttq.setAndDefer(queue, method);
+    return queue;
+  };
+  ttq.load = function (id, options) {
+    const url = "https://analytics.tiktok.com/i18n/pixel/events.js";
+    ttq._i = ttq._i || {};
+    ttq._i[id] = [];
+    ttq._i[id]._u = url;
+    ttq._t = ttq._t || {};
+    ttq._t[id] = Date.now();
+    ttq._o = ttq._o || {};
+    ttq._o[id] = options || {};
+    const script = d.createElement("script");
+    script.async = true;
+    script.src = url + "?sdkid=" + encodeURIComponent(id) + "&lib=" + name;
+    d.head.appendChild(script);
+  };
+  if (w.tiktokB2BSetMarketingConsent) ttq.grantConsent();
+  ttq.load('YOUR_TIKTOK_PIXEL_ID');
+  ttq.page();
+  w.tiktokB2BCanTrack = w.tiktokB2BCanTrack || (() => true);
+})(window, document, "ttq");
+</script>
